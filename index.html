@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mast Punjabi • Flavours of Punjab</title>
+    <meta name="description"
+        content="Authentic Punjabi restaurant — vibrant menu, easy ordering, table reservation, and map directions." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="nav">
+        <div class="container nav-inner">
+            <div class="brand">
+                <div class="logo"><span>MP</span></div>
+                <a href="#home" aria-label="Mast Punjabi Home">Mast Punjabi</a>
+            </div>
+            <div class="nav-links">
+                <a href="#menu">Menu</a>
+                <a href="#about">About</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#reserve">Reserve</a>
+                <a href="#contact">Contact</a>
+                <button class="ghost" id="themeToggle" aria-label="Toggle theme">🌙</button>
+                <button class="btn" id="openCart">Cart · ₹<span id="cartTotal">0</span></button>
+                <button class="btn" id="closeCart" style="display:inline-flexbox;">x</button>
+               
+            </div>
+            <div class="hamburger" id="hamburger" aria-label="Open menu">☰</div>
+        </div>
+        <div class="container mobile-menu hide" id="mobileMenu">
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#reserve">Reserve</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home" class="hero">
+        <div class="content container">
+            <h1>Flavours of Punjab, <span class="highlight">served hot</span></h1>
+            <p>From smoky tandoors to creamy gravies — we craft comfort plates that taste like home. Order online,
+                reserve a table, or drop by the bazaar.</p>
+            <div class="cta-row">
+                <a href="#menu" class="btn">Browse Menu</a>
+                <button class="ghost" id="scrollToReserve">Reserve a Table</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENU -->
+    <section id="menu" class="container">
+        <div class="section-title"><span class="dot"></span>
+            <h2>Our Menu</h2>
+        </div>
+        <p class="subtitle">Hand-picked Punjabi favourites. Filter by category and add to your cart.</p>
+        <div class="filters" id="filters"></div>
+        <div class="grid" id="menuGrid"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container">
+        <div class="section-title"><span class="dot"></span>
+            <h2>About Us</h2>
+        </div>
+        <div class="about">
+            <div class="photo">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600&auto=format&fit=crop"
+                    alt="Chef plating a Punjabi dish" />
+            </div>
+            <div>
+                <p class="subtitle">We’re a small, family-run kitchen from the heart of the bazaar. Recipes passed down
+                    three generations, ingredients sourced fresh every morning.</p>
+                <div class="bullets">
+                    <div class="bullet">
+                        <div>🔥</div>
+                        <div><strong>Tandoor-kissed</strong>
+                            <div class="muted">Perfect char on kebabs & breads.</div>
+                        </div>
+                    </div>
+                    <div class="bullet">
+                        <div>🥬</div>
+                        <div><strong>Fresh & seasonal</strong>
+                            <div class="muted">We prep in small batches, many times a day.</div>
+                        </div>
+                    </div>
+                    <div class="bullet">
+                        <div>🧡</div>
+                        <div><strong>Made with love</strong>
+                            <div class="muted">Hospitality is our secret ingredient.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="container">
+        <div class="section-title"><span class="dot"></span>
+            <h2>What people say</h2>
+        </div>
+        <div class="reviews">
+            <div class="review">“Butter Chicken so silky, I ordered naan twice. Cozy vibes.” — <strong>Ananya</strong>
+            </div>
+            <div class="review">“Kulcha crisp, chole bold. Service with a smile.” — <strong>Harsh</strong></div>
+            <div class="review">“Paneer Tikka that tastes like a North India road trip.” — <strong>Rohit</strong></div>
+        </div>
+    </section>
+
+    <!-- RESERVATION -->
+    <section id="reserve" class="container">
+        <div class="section-title"><span class="dot"></span>
+            <h2>Reserve a Table</h2>
+        </div>
+        <p class="subtitle">Drop your details; we’ll confirm on WhatsApp/SMS.</p>
+        <form id="reserveForm" class="form" novalidate>
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="tel" id="phone" placeholder="Phone number" required />
+            <input type="date" id="date" required />
+            <input type="time" id="time" required />
+            <select id="guests" required>
+                <option value="" disabled selected>Guests</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6+</option>
+            </select>
+            <textarea id="note" placeholder="Any special request?"></textarea>
+            <button class="btn" type="submit" style="grid-column:span 2">Request Reservation</button>
+        </form>
+        <p id="reserveMsg" class="subtitle" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- CONTACT + MAP -->
+    <section id="contact" class="container">
+        <div class="section-title"><span class="dot"></span>
+            <h2>Find us</h2>
+        </div>
+        <div class="grid" style="align-items:start">
+            <div class="card" style="grid-column:span 5">
+                <div class="body">
+                    <h3>Contact</h3>
+                    <p>📍 Main Bazaar, Near Gurudwara<br>📞 +91-98765 43210<br>🕒 11:30 AM – 11:00 PM</p>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap">
+                        <a class="btn" href="tel:+919876543210">Call Now</a>
+                        <a class="ghost" href="mailto:hello@mastpunjabi.example">Email</a>
+                    </div>
+                </div>
+            </div>
+            <div style="grid-column:span 7">
+                <iframe class="map" loading="lazy" allowfullscreen
+                    src="https://www.google.com/maps?q=Gurudwara%20Sahib%2C%20Punjab&output=embed"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container foot">
+            <div>
+                <div class="brand" style="margin-bottom:10px">
+                    <div class="logo"><span>MP</span></div>
+                    <strong>Mast Punjabi</strong>
+                </div>
+                <div class="muted">© <span id="year"></span> Mast Punjabi. All rights reserved.</div>
+            </div>
+            <div>
+                <strong>Quick links</strong>
+                <div><a href="#menu">Menu</a></div>
+                <div><a href="#reserve">Reserve</a></div>
+                <div><a href="#contact">Contact</a></div>
+            </div>
+            <div>
+                <strong>Legal</strong>
+                <div><a href="#">Privacy Policy</a></div>
+                <div><a href="#">Terms</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART SIDEBAR -->
+    <aside class="cart-panel" id="cartPanel" aria-label="Cart panel" aria-hidden="true">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <h3>Your Order</h3>
+            <button class="ghost" id="closeCart" aria-label="Close cart">✕</button>
+        </div>
+        <div id="cartItems"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+            <strong>Total</strong>
+            <strong>₹<span id="cartTotalBig">0</span></strong>
+        </div>
+        <button class="btn" id="checkoutBtn" style="width:100%;margin-top:12px">Checkout</button>
+        <p class="muted" style="font-size:12px;opacity:.7;margin-top:6px">Demo checkout — plug in Razorpay/UPI later.
+        </p>
+    </aside>
+
+    <!-- WHATSAPP FLOAT -->
+    <a class="wa" href="https://wa.me/919876543210?text=Hi%20Mast%20Punjabi!%20I'd%20like%20to%20order." target="_blank"
+        rel="noopener" aria-label="Chat on WhatsApp">💬 WhatsApp</a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
